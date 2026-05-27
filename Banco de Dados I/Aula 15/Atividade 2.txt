@@ -1,0 +1,13 @@
+CREATE TABLE usuario(
+id_usuario SERIAL PRIMARY KEY,
+username VARCHAR(50) NOT NULL UNIQUE,
+email VARCHAR(100) NOT NULL UNIQUE,
+
+);
+
+CREATE TABLE postagem(
+id_consulta SERIAL PRIMARY KEY,
+titulo VARCHAR(150) NOT NULL,
+conteudo TEXT NOT NULL,
+id_usuario INT REFERENCES ususario(id_usuario),
+);

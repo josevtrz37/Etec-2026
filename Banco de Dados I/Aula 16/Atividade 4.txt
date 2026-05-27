@@ -1,0 +1,25 @@
+CREATE TABLE Clientes (
+    id_cliente INT PRIMARY KEY,
+    nome_cliente VARCHAR(100)
+);
+
+CREATE TABLE Produtos (
+    id_produto INT PRIMARY KEY,
+    nome_produto VARCHAR(100),
+    id_categoria INT,
+    FOREIGN KEY (id_categoria) REFERENCES Categorias(id_categoria)
+);
+
+CREATE TABLE Categorias (
+    id_categoria INT PRIMARY KEY,
+    nome_categoria VARCHAR(100)
+);
+
+CREATE TABLE Pedidos (
+    id_pedido INT PRIMARY KEY,
+    data_pedido DATE,
+    id_cliente INT,
+    id_produto INT,
+    FOREIGN KEY (id_cliente) REFERENCES Clientes(id_cliente),
+    FOREIGN KEY (id_produto) REFERENCES Produtos(id_produto)
+);

@@ -1,0 +1,10 @@
+CREATE TABLE quarto(
+id_quarto SERIAL PRIMARY KEY,
+numero INT
+);
+
+CREATE TABLE paciente(
+id_paciente SERIAL PRYMARY KEY,
+nome VARCHAR(100),
+quarto INT REFERENCES quarto(id_quarto) FOREING KEY
+);

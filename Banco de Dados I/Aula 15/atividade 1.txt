@@ -1,0 +1,12 @@
+CREATE TABLE categoria (
+id_categoria SERIAL PRIMARY KEY,
+nome varchar(100) NOT NULL,
+ativo BOOLEAN DEFAULT TRUE,
+);
+
+CREATE TABLE produto(
+id_produto SERIAL PRYMARY KEY,
+titulo VARCHAR(150) NOT NULL,
+preço DECIMAL(10,2) NOT NULL,
+categoria INT REFERENCES categoria(id_categoia) FOREING KEY
+);
